@@ -50,10 +50,14 @@ function draw() {
   line(0, 40, width, 40);
   pop();
 
-  line(0, 40, r * cos(angle), 40 + r * sin(angle));
-  circle(r * cos(angle), 40 + r * sin(angle), 10);
+  let x = r * cos(angle);
+  let y = 40 + r * sin(angle);
+
+  line(0, 40, x, y);
+  circle(x, y, 10);
 
   textSize(20);
+  text(`x: ${nf(x, 1, 2)}, y: ${nf(y - 40, 1, 2)}`, 10, height - 120);
   text(`radius: ${nf(r, 1, 2)}, angle: ${nf(angle, 1, 2)}`, 10, height - 80);
 }
 
