@@ -41,28 +41,39 @@ function setup() {
 function draw() {
   background(220);
 
+  
+  translate(width / 2, height / 2);
+  
+  push();
+  stroke(125);
+  drawingContext.setLineDash([5, 5]);
+  line(0, - height / 2, 0, height / 2);
+  line(- width / 2, 0, width / 2, 0);
+  pop();
+  
   strokeWeight(2);
 
-
-  push();
-  stroke(150);
-  drawingContext.setLineDash([5,5]);
-  line(0, 40, width, 40);
-  pop();
-
   let x = r * cos(angle);
-  let y = 40 + r * sin(angle);
+  let y = r * sin(angle);
 
-  line(0, 40, x, y);
+  line(0, 0, x, y);
   circle(x, y, 10);
 
   textSize(20);
-  text(`x: ${nf(x, 1, 2)}, y: ${nf(y - 40, 1, 2)}`, 10, height - 120);
-  text(`radius: ${nf(r, 1, 2)}, angle: ${nf(angle, 1, 2)}`, 10, height - 80);
+  text(`x: ${nf(x, 1, 2)}, y: ${nf(y, 1, 2)}`, -width / 2 + 10, height - height / 2 - 120);
+  text(`radius: ${nf(r, 1, 2)}, angle: ${nf(angle, 1, 2)}`, -width / 2 + 10, height - height / 2 - 80);
 }
 
 function mouseDragged() {
-  let newY = max(mouseY, 40);
-  if (!radiusBlocked) r = dist(0, 40, mouseX, newY);
-  if (!angleBlocked) angle = atan2(newY - 40, mouseX);
+  translate(width / 2, height / 2);
+  // let newY = max(mouseY, 40);
+  if (!radiusBlocked) r = dist(0, 0, mouseX - width / 2, mouseY - height / 2);
+  if (!angleBlocked) angle = atan2(mouseY - height / 2, mouseX - width / 2);
+  if(angle < 0) angle = 360 + angle;
+
+  if(angle < 1 && angle > -1) angle = 0;
+  if(angle < 91 && angle > 89) angle = 90;
+  if(angle < 181 && angle > 179) angle = 180;
+  if(angle < 271 && angle > 269) angle = 270;
+
 }
