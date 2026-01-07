@@ -36,8 +36,8 @@ function draw() {
   strokeWeight(2);
 
   // calculate x and y from current radius and angle
-  let x = r * cos(angle);
-  let y = r * sin(angle);
+  let x = r * cos(-angle);
+  let y = r * sin(-angle);
 
   // draw line and circle at (x,y)
   line(0, 0, x, y);
@@ -62,7 +62,7 @@ function mouseDragged() {
 
   // update radius and angle based on mouse position if not blocked
   if (!radiusBlocked) r = dist(0, 0, mouseX - width / 2, mouseY - height / 2);
-  if (!angleBlocked) angle = atan2(mouseY - height / 2, mouseX - width / 2);
+  if (!angleBlocked) angle = -atan2(mouseY - height / 2, mouseX - width / 2);
   
   // atan2 returns angle in range -180 to +180, convert to 0-360
   if(angle < 0) angle = 360 + angle;
