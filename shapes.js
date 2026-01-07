@@ -1,4 +1,4 @@
-function polarToCartesioan(radius, theta) {
+function polarToCartesian(radius, theta) {
   return {
     x: radius * cos(theta),
     y: radius * sin(theta)
@@ -21,7 +21,7 @@ function draw() {
   let radius = 50;
 
   for(let angle = 0; angle < 250; angle++) {
-    let pos = polarToCartesioan(radius, angle);
+    let pos = polarToCartesian(radius, angle);
     vertex(pos.x, pos.y);
   }
   endShape();
