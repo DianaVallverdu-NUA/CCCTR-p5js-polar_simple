@@ -7,7 +7,7 @@ let angle = 0;
  * Set angle mode to DEGREES
  */
 function setup() {
-  createCanvas(windowWidth, windowHeight);
+  createCanvas(1400, 780);
 
   createButtons();
 

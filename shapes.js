@@ -1,7 +1,13 @@
-function polarToCartesian(radius, theta) {
+/**
+ * Given a radius & angle, return x and y coordinates
+ * @param {number} radius 
+ * @param {number} angle 
+ * @returns {Object} An object with x and y (cartesian coordinates)
+ */
+function polarToCartesian(radius, angle) {
   return {
-    x: radius * cos(theta),
-    y: radius * sin(theta)
+    x: radius * cos(angle),
+    y: radius * sin(angle)
   }
 }
 
